@@ -384,4 +384,4 @@ graph TB
 
 **Versão:** 1.0  
 **Data:** 09/12/2025  
-**Autores:** Equipe de Desenvolvimento
+**Autores:** Danilo Silva e Luiz Henrique

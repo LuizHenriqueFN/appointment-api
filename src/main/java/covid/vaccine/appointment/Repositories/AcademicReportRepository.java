@@ -16,15 +16,15 @@ public interface AcademicReportRepository extends JpaRepository<Appointment, Int
     // ==========================================
 
     // Consulta 1: Listagem Geral Completa
-    @Query("SELECT a FROM Appointment a JOIN FETCH a.patient JOIN FETCH a.vaccine JOIN FETCH a.healthUnit")
+    @Query("SELECT a FROM Appointment a JOIN FETCH a.patient JOIN FETCH a.vaccine JOIN FETCH a.healthUnit ORDER BY a.appointmentDate")
     List<Appointment> findAllCompleteReport();
 
     // Consulta 2: Agendamentos por Fabricante (ex: Pfizer)
-    @Query("SELECT a FROM Appointment a JOIN a.vaccine v WHERE v.manufacturer = :manufacturer")
+    @Query("SELECT a FROM Appointment a JOIN a.vaccine v WHERE v.manufacturer LIKE %:manufacturer% ORDER BY a.appointmentDate")
     List<Appointment> findByVaccineManufacturer(String manufacturer);
 
     // Consulta 3: Agendamentos de uma Unidade Específica
-    @Query("SELECT a FROM Appointment a JOIN a.healthUnit u WHERE u.name = :unitName")
+    @Query("SELECT a FROM Appointment a JOIN a.healthUnit u WHERE u.name LIKE %:unitName% ORDER BY a.appointmentDate")
     List<Appointment> findByHealthUnitName(String unitName);
 
     // ==========================================
@@ -50,17 +50,17 @@ public interface AcademicReportRepository extends JpaRepository<Appointment, Int
     // ==========================================
 
     // Consulta 7: Agendamentos do Mês Atual
-    @Query("SELECT a FROM Appointment a WHERE MONTH(a.appointmentDate) = MONTH(CURRENT_DATE) AND YEAR(a.appointmentDate) = YEAR(CURRENT_DATE)")
+    @Query("SELECT a FROM Appointment a WHERE MONTH(a.appointmentDate) = MONTH(CURRENT_DATE) AND YEAR(a.appointmentDate) = YEAR(CURRENT_DATE) ORDER BY a.appointmentDate")
     List<Appointment> findCurrentMonthAppointments();
 
     // Consulta 8: Pacientes que agendaram para daqui a mais de 30 dias
     // (Antecedência)
-    // Nota: A sintaxe de data varia por banco. No HQL padrão:
-    @Query("SELECT a FROM Appointment a WHERE a.appointmentDate > CURRENT_DATE + 30 DAY")
+    // Nota: Usando SQL nativo porque HQL não suporta aritmética de datas com inteiros
+    @Query(nativeQuery = true, value = "SELECT * FROM appointment WHERE appointment_date > DATE_ADD(CURDATE(), INTERVAL 30 DAY) ORDER BY appointment_date")
     List<Appointment> findFutureAppointments();
 
-    // Consulta 9: Listar ordenando pela data de criação mais recente
-    @Query("SELECT a FROM Appointment a ORDER BY a.creationDate DESC")
+    // Consulta 9: Agendamentos criados nos últimos 7 dias
+    @Query(nativeQuery = true, value = "SELECT * FROM appointment WHERE creation_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY) ORDER BY creation_date")
     List<Appointment> findRecentCreations();
 
     // ==========================================

@@ -28,8 +28,15 @@ public interface AppointmentMapper {
      * @param appointment A entidade a ser convertida.
      * @return O DTO correspondente.
      */
+    @Mapping(target = "id", source = "id")
+    @Mapping(target = "appointmentDate", source = "appointmentDate")
+    @Mapping(target = "appointmentTime", source = "appointmentTime")
+    @Mapping(target = "statusDescription", source = "statusDescription")
+    @Mapping(target = "creationDate", source = "creationDate")
     @Mapping(target = "patientId", source = "patient.id")
     @Mapping(target = "patientName", source = "patient.name")
+    @Mapping(target = "vaccine", source = "vaccine")
+    @Mapping(target = "healthUnit", source = "healthUnit")
     AppointmentDTO toDTO(Appointment appointment);
 
     /**

@@ -41,6 +41,12 @@ public class ReportController {
         return ResponseEntity.ok(appointmentMapper.toDTOList(
                 reportRepository.findByVaccineManufacturer(manufacturer)));
     }
+    // ADICIONAR NO ReportController:
+    @GetMapping("/by-unit/{unitName}")
+    public ResponseEntity<List<AppointmentDTO>> getByHealthUnit(@PathVariable String unitName) {
+        return ResponseEntity.ok(appointmentMapper.toDTOList(
+                reportRepository.findByHealthUnitName(unitName)));
+    }
 
     // ==========================================
     // 2. RELATÓRIOS ESTATÍSTICOS (GROUP BY)
@@ -79,6 +85,19 @@ public class ReportController {
         return ResponseEntity.ok(appointmentMapper.toDTOList(
                 reportRepository.findFutureAppointments()));
     }
+
+    @GetMapping("/dates/recent-creations")
+    public ResponseEntity<List<AppointmentDTO>> getRecentCreations() {
+        return ResponseEntity.ok(appointmentMapper.toDTOList(
+                reportRepository.findRecentCreations()));
+    }
+
+    // DEBUG: Endpoint para verificar se a entidade tem creationDate
+    @GetMapping("/debug/recent-creations-raw")
+    public ResponseEntity<List<Appointment>> getRecentCreationsRaw() {
+        return ResponseEntity.ok(reportRepository.findRecentCreations());
+    }
+
 
     // ==========================================
     // 4. RELATÓRIOS DE SUBQUERIES

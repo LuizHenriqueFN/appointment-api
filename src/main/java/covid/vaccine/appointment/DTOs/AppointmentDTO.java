@@ -14,23 +14,14 @@ import java.time.LocalTime;
 @JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class AppointmentDTO {
 
-    private int id;
+    private Integer id;
     private LocalDate appointmentDate;
     private LocalTime appointmentTime;
     private String statusDescription;
 
-    private PatientDTO patient;
+    private Integer patientId;
+    private String patientName;
 
-    // Construtor específico para a projeção do Spring Data JPA
-    public AppointmentDTO(int id, LocalDate appointmentDate, LocalTime appointmentTime, String statusDescription,
-            int patientId, String patientName) {
-        this.id = id;
-        this.appointmentDate = appointmentDate;
-        this.appointmentTime = appointmentTime;
-        this.statusDescription = statusDescription;
-
-        this.patient = new PatientDTO();
-        this.patient.setId(patientId);
-        this.patient.setName(patientName);
-    }
+    private VaccineDTO vaccine;
+    private HealthUnitDTO healthUnit;
 }

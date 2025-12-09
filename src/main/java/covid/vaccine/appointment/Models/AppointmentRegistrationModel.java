@@ -25,4 +25,10 @@ public class AppointmentRegistrationModel {
 
     @NotNull(message = "O ID do paciente é obrigatório.")
     private Integer patientId;
+
+    @NotNull(message = "O ID da vacina é obrigatório.")
+    private Integer vaccineId;
+
+    @NotNull(message = "O ID da unidade de saúde é obrigatório.")
+    private Integer healthUnitId;
 }

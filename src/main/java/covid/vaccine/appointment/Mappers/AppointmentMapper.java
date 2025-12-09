@@ -2,12 +2,12 @@ package covid.vaccine.appointment.Mappers;
 
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.Named;
-
 import covid.vaccine.appointment.DTOs.AppointmentDTO;
-import covid.vaccine.appointment.DTOs.PatientDTO;
+import covid.vaccine.appointment.DTOs.HealthUnitDTO;
+import covid.vaccine.appointment.DTOs.VaccineDTO;
 import covid.vaccine.appointment.Entities.Appointment;
-import covid.vaccine.appointment.Entities.Patient;
+import covid.vaccine.appointment.Entities.HealthUnit;
+import covid.vaccine.appointment.Entities.Vaccine;
 
 import java.util.List;
 
@@ -18,13 +18,18 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface AppointmentMapper {
 
+    VaccineDTO toVaccineDTO(Vaccine vaccine);
+
+    HealthUnitDTO toHealthUnitDTO(HealthUnit healthUnit);
+
     /**
      * Converte uma entidade Appointment para um AppointmentDTO.
      *
      * @param appointment A entidade a ser convertida.
      * @return O DTO correspondente.
      */
-    @Mapping(target = "patient", source = "patient", qualifiedByName = "patientToDTOWithoutAppointments")
+    @Mapping(target = "patientId", source = "patient.id")
+    @Mapping(target = "patientName", source = "patient.name")
     AppointmentDTO toDTO(Appointment appointment);
 
     /**
@@ -35,8 +40,4 @@ public interface AppointmentMapper {
      * @return A lista de DTOs.
      */
     List<AppointmentDTO> toDTOList(List<Appointment> appointments);
-
-    @Named("patientToDTOWithoutAppointments")
-    @Mapping(target = "appointments", ignore = true)
-    PatientDTO patientToPatientDTO(Patient patient);
 }

@@ -18,8 +18,21 @@ import java.time.LocalTime;
 public class AppointmentFilter {
 
     private Integer id;
-    private LocalDate appointmentDate;
+
+    // Filtros de Data (Atende: "3 consultas com funções de datas")
+    private LocalDate appointmentDate; // Data exata
+    private LocalDate startDate; // Início do período
+    private LocalDate endDate; // Fim do período
+
     private LocalTime appointmentTime;
     private String statusDescription;
+
+    // Filtros de Relacionamento (Atende: "3 consultas com junção")
+    private Integer vaccineId; // Filtra por Fabricante/Vacina
+    private Integer healthUnitId; // Filtra por Unidade de Saúde
+
+    // Filtros Especiais (Atende: "Consultas aninhadas" ou lógicas complexas)
+    private Boolean onlySingleDose; // Ex: Trazer apenas vacinas de dose única
+
     private PatientFilter patientFilter;
 }

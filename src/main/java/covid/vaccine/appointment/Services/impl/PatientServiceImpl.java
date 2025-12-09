@@ -48,8 +48,11 @@ public class PatientServiceImpl implements PatientService {
     @Override
     @Transactional
     public PatientDTO insertPatient(PatientRegistrationModel newPatient) {
-        // Verifica se já existe um paciente com o mesmo nome e data de nascimento
-        PatientFilter filter = new PatientFilter(null, newPatient.getName(), newPatient.getBirthDate());
+        // CORREÇÃO: Usando setter para criar o filtro
+        PatientFilter filter = new PatientFilter();
+        filter.setName(newPatient.getName());
+        filter.setBirthDate(newPatient.getBirthDate());
+
         Specification<Patient> spec = patientSpecifications.createSpecification(filter);
         if (patientRepository.exists(spec)) {
             log.warn("Tentativa de inserir paciente duplicado com nome: {}", newPatient.getName());

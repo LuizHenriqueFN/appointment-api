@@ -28,6 +28,14 @@ public class Appointment extends EntityId<Integer> {
     @JoinColumn(name = "patient_id")
     private Patient patient;
 
+    @ManyToOne
+    @JoinColumn(name = "vaccine_id")
+    private Vaccine vaccine;
+
+    @ManyToOne
+    @JoinColumn(name = "health_unit_id")
+    private HealthUnit healthUnit;
+
     public Appointment() {
         this.creationDate = LocalDateTime.now();
     }

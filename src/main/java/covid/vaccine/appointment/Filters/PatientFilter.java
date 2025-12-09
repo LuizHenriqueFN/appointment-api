@@ -18,4 +18,5 @@ public class PatientFilter {
     private Integer id;
     private String name;
     private LocalDate birthDate;
+    private Boolean onlyWithoutAppointments;
 }
